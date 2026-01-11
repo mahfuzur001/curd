@@ -1,0 +1,43 @@
+{% extends "master/base.html" %}
+
+
+{% block body %}
+
+<h1>A Fancy Table</h1>
+
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Roll</th>
+    <th>Department</th>
+    <th>Address</th>
+    <th>Image</th>
+    <th>Action</th>
+  </tr>
+
+  {% for i  in std %}
+  <tr>
+    <td>{{i.name}}</td>
+    <td>{{i.roll}}</td>
+    <td>{{i.department}}</td>
+    <td>{{i.address}}</td>
+    <td>
+        {% if i.img %}
+          
+        <img src="{{i.img.url}}" width="100px" alt="">
+        
+        {% else %}
+        <img src="/defult-img/d.jpg" width="100px" alt="">
+        {% endif %}
+    </td>
+    <td>
+        <a href="{% url 'studentdelete' i.id %}">Delete</a>
+        <a href="{% url 'updatestudent' i.id %}">Update</a>
+    </td>
+    
+  </tr>
+  {% endfor %}
+  
+</table>
+
+{% endblock body %}

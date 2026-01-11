@@ -1,0 +1,24 @@
+{% extends "master/base.html" %}
+
+{% block body %}
+<h2>Style an HTML Form with CSS</h2>
+
+<form action="" method='post' enctype="multipart/form-data">
+    {% csrf_token %}
+  <label for="fname">Name</label>
+  <input type="text" id="fname" name="name" value="{{ std.name }}" placeholder="Your name..">
+
+  <label for="lname">Roll</label>
+  <input type="text" id="lname" name="roll" value="{{ std.roll }}" placeholder="Your last name..">
+  <label for="lname">Department</label>
+  <input type="text" id="lname" name="department" value="{{ std.department }}"  placeholder="Your last name..">
+  <label for="lname">Address</label>
+  <input type="text" id="lname" name="address" value="{{ std.address }}" placeholder="Your last name..">
+  <label for="lname">Image</label>
+  <input type="file" id="lname" name="img" placeholder="Your last name..">
+  <img src="{{ std.img.url }}" width="100px" alt="">
+  
+  <input type="submit" value="Submit">
+</form>
+
+{% endblock body %}
